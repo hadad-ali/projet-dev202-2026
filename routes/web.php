@@ -32,3 +32,7 @@ Route::get('/product/{id}', [ProductsController::class, 'detail'])->name('produc
 Route::get('/products/add', [ProductsController::class, 'create'])->name('products.create');
 
 Route::post('/store', [ProductsController::class, 'store'])->name('products.store');
+
+Route::get('/products/edit/{id}',[ProductsController::class, 'edit'])->name('products.edit');
+
+Route::put('/update',[ProductsController::class, 'update'])->name('products.update');

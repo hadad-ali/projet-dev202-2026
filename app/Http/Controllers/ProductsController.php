@@ -31,18 +31,42 @@ class ProductsController extends Controller
         return view('products.create');
     }
 
-    public function store
-       ( Request $form  )
+    public function store(Request $form)
     {
         Product::create([
-            "titre"=> $form->tt ,
-            "prix"=> $form->input('pp'),
+            'titre' => $form->tt,
+            'prix' => $form->input('pp'),
         ]);
 
         return redirect()
-        ->route('products.index')
-        ->with('success','Le produit '.$form->tt.
-        ' a été ajouter avec succès !');
+            ->route('products.index')
+            ->with('success', 'Le produit '.$form->tt.
+            ' a été ajouter avec succès !');
+    }
+
+    public function edit($id)
+    {
+        $p = Product::findOrFail($id);
+
+        return view('products.edit', compact('p'));
+    }
+
+    public function update(Request $r)
+    {
+        $id = $r->input('id');
+
+        $p = Product::findOrFail($id);
+
+        $p->update([
+            'titre' => $r->input('tt'),
+            'prix' => $r->input('pp'),
+        ]);
+
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'Le produit '.$p->titre.
+            ' a été modifier avec succès !');
+
     }
 
     // operations CRUD
