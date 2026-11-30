@@ -25,14 +25,22 @@ Route::get('/hello/{gender}/{nom}',
 
 Route::get('/users', [PagesController::class, 'listUsers']);
 
+// CRUD
+// afficher liste des produits
 Route::get('/products', [ProductsController::class, 'list'])->name('products.index');
 
+// afficher détail d'un produit
 Route::get('/product/{id}', [ProductsController::class, 'detail'])->name('products.detail');
 
+// afficher le formulaire d'ajout d'un produit
 Route::get('/products/add', [ProductsController::class, 'create'])->name('products.create');
-
+// recoit le formulaire d'ajout
 Route::post('/store', [ProductsController::class, 'store'])->name('products.store');
 
-Route::get('/products/edit/{id}',[ProductsController::class, 'edit'])->name('products.edit');
+// afficher le formulaire de modification d'un produit
+Route::get('/products/edit/{id}', [ProductsController::class, 'edit'])->name('products.edit');
+// recoit le formulaire de modification
+Route::put('/update', [ProductsController::class, 'update'])->name('products.update');
 
-Route::put('/update',[ProductsController::class, 'update'])->name('products.update');
+// supprimer un produits
+Route::delete('/products/delete/{id}', [ProductsController::class, 'delete']);

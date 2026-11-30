@@ -69,6 +69,15 @@ class ProductsController extends Controller
 
     }
 
+    function delete($id){
+       $p = Product::findOrFail($id);
+       $p->delete();
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'Le produit '.$p->titre.
+            ' a été supprimer avec succès !');
+
+    }
     // operations CRUD
 
     // SSR : SERVER SIDE RENDERING (bien pour SEO : google
